@@ -5,7 +5,7 @@
 window.CANAL_CONFIG = {
   // URL do App da Web do Google Apps Script (termina em /exec).
   // Vazio = modo demonstração: os textos são gerados, mas nada é enviado.
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw2fuFqD30tHdoLERMnhWre31qxX3e7X1bB060yQNWx55BEmrcVK5h9rJM1P_ZEoyrhLw/exec",
 
   // Nome exibido no topo das páginas (sem marca de cooperativa).
   NOME_CANAL: "Canal de Proteção à Autonomia Médica",
