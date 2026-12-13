@@ -23,12 +23,12 @@ window.CANAL_CONFIG = {
   CONSELHO_REGIONAL: "Conselho Regional de Medicina do Estado de Pernambuco – Cremepe",
 
   // Sugestões de hospital (a pessoa também pode digitar outro).
-  // CONFIRMAR a lista antes de divulgar.
   HOSPITAIS: [
     "Hospital Esperança Recife",
     "Hospital Esperança Olinda",
     "Hospital São Marcos",
-    "Hospital Memorial São José"
+    "Hospital Memorial São José",
+    "Hospital Memorial Star"
   ],
 
   SETORES: [
