@@ -16,6 +16,11 @@ Quem relata copia, baixa (Word), compartilha ou imprime o texto e envia por cont
 
 Sem a URL do Apps Script em `docs/assets/config.js`, o site funciona em **modo demonstração**: gera os textos e o painel mostra dados fictícios, mas nada é gravado.
 
+## Endereços (instalação de teste, conta pessoal)
+
+- Formulário: https://gustavoarouca94.github.io/canal-autonomia-medica/
+- Painel: https://gustavoarouca94.github.io/canal-autonomia-medica/painel.html (chave guardada fora do repositório)
+
 ## Cuidados de LGPD já embutidos
 
 - **Anonimato perante o canal:** nome, registro e contato ficam no aparelho e só preenchem os textos. Vão para a planilha apenas se a pessoa escolher "pode me identificar".
