@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Aviso de privacidade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar"><div class="inner"><h1 id="nomeCanal">Canal de Proteção à Autonomia Médica</h1><p>Aviso de privacidade (LGPD)</p></div></header>
+  <main>
+    <section class="card">
+      <h2>Quem trata os dados</h2>
+      <p id="controlador"></p>
+
+      <h2 style="margin-top:18px">Para que servem</h2>
+      <p>Registrar fatos que possam contrariar o Código de Ética Médica e as resoluções do CFM, orientar quem relata e produzir estatísticas agregadas para a defesa da autonomia médica e da segurança do paciente. Base legal: legítimo interesse e exercício regular de direitos (Lei 13.709/2018, art. 7º, IX e VI), e, para quem se identifica, o consentimento (art. 7º, I).</p>
+
+      <h2 style="margin-top:18px">O que é coletado</h2>
+      <ul>
+        <li><strong>Sempre:</strong> data, hospital, setor, tipo de irregularidade, descrição, fotos que você escolher anexar, sua função (ex.: anestesiologista) e data e hora do envio.</li>
+        <li><strong>Só se você escolher se identificar:</strong> nome, registro profissional e contato.</li>
+        <li><strong>Não coletamos:</strong> dados de pacientes, endereço IP ou localização. As fotos são reduzidas e têm os metadados (inclusive GPS) removidos no seu aparelho antes do envio.</li>
+      </ul>
+
+      <h2 style="margin-top:18px">Os textos gerados</h2>
+      <p>Os textos para a diretoria, a comissão de ética e o Cremepe são montados no seu próprio aparelho. Se você registrar de forma anônima, seu nome e registro aparecem apenas nesses textos e não são enviados ao canal. O envio dos textos às instituições é feito por você.</p>
+
+      <h2 style="margin-top:18px">Quem tem acesso</h2>
+      <p>Apenas pessoas formalmente designadas pelo responsável pelo canal, sob dever de sigilo. Os dados não são repassados ao hospital nem publicados. Estatísticas divulgadas são sempre agregadas, sem permitir identificar quem relatou.</p>
+
+      <h2 style="margin-top:18px">Por quanto tempo</h2>
+      <p>Pelo tempo necessário às finalidades acima e ao exercício de direitos em processos administrativos, éticos ou judiciais. Fotos sem uso são eliminadas periodicamente.</p>
+
+      <h2 style="margin-top:18px">Seus direitos</h2>
+      <p>Se você se identificou, pode pedir acesso, correção ou exclusão dos seus dados informando o protocolo, pelos contatos do canal<span id="contatos"></span>.</p>
+
+      <h2 style="margin-top:18px">Dados de pacientes</h2>
+      <p>Não inclua nome, prontuário, leito, iniciais ou imagens que identifiquem pacientes. Se a identificação do atendimento for necessária, ela será solicitada depois, pelos canais adequados e sob sigilo.</p>
+    </section>
+    <a class="btn secondary block" href="index.html">Voltar ao formulário</a>
+  </main>
+  <script src="assets/config.js"></script>
+  <script>
+    (function () {
+      var c = window.CANAL_CONFIG || {};
+      if (c.NOME_CANAL) document.getElementById("nomeCanal").textContent = c.NOME_CANAL;
+      document.getElementById("controlador").textContent = c.CONTROLADOR || "";
+      var ct = [];
+      if (c.EMAIL_CANAL) ct.push(c.EMAIL_CANAL);
+      if (c.WHATSAPP_CANAL) ct.push("WhatsApp +" + c.WHATSAPP_CANAL);
+      if (ct.length) document.getElementById("contatos").textContent = " (" + ct.join(", ") + ")";
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Painel do canal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar"><div class="inner" style="max-width:1040px"><h1>Painel do canal</h1><p>Acesso restrito à equipe designada</p></div></header>
+  <main class="wide">
+    <section class="card" id="login" style="max-width:480px;margin:24px auto">
+      <h2>Entrar</h2>
+      <p class="hint">Informe a chave do painel. Ela fica guardada só enquanto esta aba estiver aberta.</p>
+      <form id="loginForm">
+        <input type="password" id="chave" placeholder="Chave do painel" autocomplete="current-password" required>
+        <div id="loginErro" class="notice error hidden"></div>
+        <button class="btn block" style="margin-top:12px" id="entrar">Entrar</button>
+      </form>
+      <div id="demoInfo" class="notice warn hidden">Modo demonstração: sem URL do Apps Script em config.js. Entre com qualquer chave para ver dados fictícios.</div>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="btn-row no-print" style="justify-content:space-between;margin:0 0 16px">
+        <span class="hint" id="atualizado" style="align-self:center;margin:0"></span>
+        <span class="btn-row" style="margin:0">
+          <button class="btn secondary" id="recarregar">Atualizar</button>
+          <button class="btn secondary" id="csv">Exportar CSV</button>
+          <button class="btn secondary" id="sair">Sair</button>
+        </span>
+      </div>
+
+      <div class="card filters">
+        <div><label class="field" for="fPeriodo" style="margin-top:0">Período</label>
+          <select id="fPeriodo"><option value="0">Tudo</option><option value="7">Últimos 7 dias</option><option value="30" >Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></div>
+        <div><label class="field" for="fHospital" style="margin-top:0">Hospital</label><select id="fHospital"><option value="">Todos</option></select></div>
+        <div><label class="field" for="fTipo" style="margin-top:0">Tipo</label><select id="fTipo"><option value="">Todos</option></select></div>
+        <div><label class="field" for="fStatus" style="margin-top:0">Status</label><select id="fStatus"><option value="">Todos</option></select></div>
+        <div><label class="field" for="fBusca" style="margin-top:0">Buscar</label><input type="search" id="fBusca" placeholder="Protocolo ou texto"></div>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid2">
+        <div class="card"><h2>Por tipo</h2><div class="bars" id="gTipo"></div></div>
+        <div class="card"><h2>Por hospital</h2><div class="bars" id="gHospital"></div></div>
+        <div class="card"><h2>Por mês do fato</h2><div class="bars" id="gMes"></div></div>
+        <div class="card"><h2>Por função de quem relata</h2><div class="bars" id="gPapel"></div></div>
+      </div>
+
+      <div class="card">
+        <h2>Registros <span class="hint" id="nLista"></span></h2>
+        <div id="lista"></div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/config.js"></script>
+  <script src="assets/painel.js"></script>
+</body>
+</html>
