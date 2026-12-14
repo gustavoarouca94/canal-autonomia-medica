@@ -44,7 +44,13 @@
   $("tipos").addEventListener("change", () => {
     const outro = document.querySelector('input[name=tipos][value=outra]').checked;
     $("outroTipoWrap").classList.toggle("hidden", !outro);
+    const pedeEscrito = ["impedimento", "autonomia_escolha", "retaliacao"]
+      .some(id => document.querySelector(`input[name=tipos][value=${id}]`).checked);
+    $("escritoWrap").classList.toggle("hidden", !pedeEscrito);
   });
+  document.querySelectorAll("input[name=escrito]").forEach(r => r.addEventListener("change", () => {
+    $("negadoWrap").classList.toggle("hidden", r.value !== "negado" || !r.checked);
+  }));
   $("descricao").addEventListener("input", () => { $("descCount").textContent = $("descricao").value.length; });
   $("papel").addEventListener("change", () => {
     const p = PAPEIS.find(x => x.id === $("papel").value);
@@ -125,6 +131,9 @@
       registro: v("registro"),
       contato: v("contato"),
       identificado: (document.querySelector("input[name=identificacao]:checked") || {}).value === "identificado",
+      escrito: $("escritoWrap").classList.contains("hidden") ? "" :
+        ((document.querySelector("input[name=escrito]:checked") || {}).value || ""),
+      negadoPor: v("negadoPor"),
       website: v("website")
     };
   }
@@ -157,6 +166,8 @@
     box.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
+  const ESCRITO_TXT = { recebido: "pedido e recebido", negado: "pedido e recusado", nao_pedido: "não pedido" };
+
   // ---------- envio ----------
   $("form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -175,7 +186,7 @@
       setor: d.setor,
       tipos: tiposLabels,
       outroTipo: d.outroTipo,
-      descricao: d.descricao,
+      descricao: d.descricao + (ESCRITO_TXT[d.escrito] ? `\n\n[Registro por escrito: ${ESCRITO_TXT[d.escrito]}${d.escrito === "negado" && d.negadoPor ? " – " + d.negadoPor : ""}]` : ""),
       risco: d.risco,
       envolvidos: d.envolvidos,
       testemunhas: d.testemunhas,

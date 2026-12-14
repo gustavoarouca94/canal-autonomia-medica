@@ -67,6 +67,28 @@
           <input type="text" id="outroTipo" name="outroTipo" maxlength="160">
         </div>
 
+        <div id="escritoWrap" class="hidden">
+          <div class="notice info" style="margin-top:14px">
+            <strong>Se você foi impedido de atuar, peça o registro por escrito.</strong>
+            <ul>
+              <li>Com calma e cordialidade: "Pode me passar por escrito quem determinou e qual o motivo?"</li>
+              <li>Se entregarem, fotografe o documento e anexe no passo 2 (sem dados de paciente).</li>
+              <li>Se recusarem, anote data, hora, quem recusou (nome ou função) e quem presenciou. A recusa também é um registro importante.</li>
+              <li>É um pedido individual seu. O atendimento ao paciente vem sempre em primeiro lugar.</li>
+            </ul>
+          </div>
+          <label class="field">Você pediu o registro por escrito?</label>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="escrito" value="recebido"> Sim, e recebi o documento</label>
+            <label class="choice"><input type="radio" name="escrito" value="negado"> Sim, mas foi recusado</label>
+            <label class="choice"><input type="radio" name="escrito" value="nao_pedido" checked> Não pedi</label>
+          </div>
+          <div id="negadoWrap" class="hidden">
+            <label class="field" for="negadoPor">Quem recusou e em que circunstância <span class="opt">(nome ou função, hora)</span></label>
+            <input type="text" id="negadoPor" name="negadoPor" maxlength="300" placeholder="Ex.: coordenação do centro cirúrgico, por volta das 10h40, na presença da circulante">
+          </div>
+        </div>
+
         <label class="field" for="descricao">Descreva o que você presenciou</label>
         <textarea id="descricao" name="descricao" maxlength="4000" required
           placeholder="Ex.: Às 10h20, o anestesista da sala 3 deixou a sala e iniciou indução na sala 5, permanecendo cerca de 25 minutos fora da sala 3 com o paciente sob anestesia geral."></textarea>

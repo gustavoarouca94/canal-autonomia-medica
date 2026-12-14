@@ -198,6 +198,8 @@
     let txt = `${quando}, ${onde}, presenciei fato que, salvo melhor juízo, pode configurar: ${listaHumana(resumos) || "[DESCREVA O TIPO DE IRREGULARIDADE]"}.`;
     txt += `\n\nDescrevo o ocorrido de forma objetiva:\n\n${(d.descricao || "[DESCRIÇÃO DOS FATOS]").trim()}`;
     if (d.envolvidos) txt += `\n\nProfissionais ou funções envolvidos, conforme meu conhecimento: ${ponto(d.envolvidos)}`;
+    if (d.escrito === "recebido") txt += `\n\nSolicitei que a determinação fosse registrada por escrito, com indicação de quem a tomou e do motivo, e recebi o documento, que poderá ser apresentado.`;
+    else if (d.escrito === "negado") txt += `\n\nSolicitei que a determinação fosse registrada por escrito, com indicação de quem a tomou e do motivo, mas o pedido foi recusado${d.negadoPor ? ` (${d.negadoPor.trim().replace(/[.;]$/, "")})` : ""}.`;
     if (d.testemunhas) txt += `\n\nTambém presenciaram os fatos: ${ponto(d.testemunhas)}`;
     if (d.risco === "sim") txt += `\n\nNo meu entendimento, a situação expôs o(s) paciente(s) a risco ou resultou em dano.`;
     else if (d.risco === "nao_sei") txt += `\n\nNão tenho como afirmar se houve dano ao(s) paciente(s), mas entendo que a situação merece verificação.`;
@@ -216,6 +218,10 @@
     return papel(d).medico
       ? "em atenção ao dever previsto no art. 57 do Código de Ética Médica, que orienta o médico a comunicar à comissão de ética da instituição e, se necessário, ao Conselho Regional de Medicina, atos que contrariem os postulados éticos"
       : "na condição de quem presenciou os fatos e com o propósito exclusivo de contribuir para a segurança dos pacientes e para o adequado exercício da medicina";
+  }
+
+  function pedeEscrito(d) {
+    return ["impedimento", "autonomia_escolha", "retaliacao"].some(id => d.tipos.includes(id));
   }
 
   function envolvePaciente(d) {
@@ -247,6 +253,7 @@
         "1. a apuração do ocorrido e a adoção das providências que esta Diretoria entender cabíveis, inclusive para evitar que situações semelhantes se repitam;",
         "2. que me seja dada ciência das medidas adotadas, na medida em que isso for possível;",
         "3. que esta comunicação seja recebida como manifestação de boa-fé, voltada à segurança dos pacientes, e que se assegure que dela não decorra qualquer represália a mim ou a outros profissionais envolvidos.",
+        ...(pedeEscrito(d) ? ["4. que me seja informado, por escrito, quem determinou a restrição à minha atuação ou à escolha do médico assistente e qual o seu fundamento técnico-científico ou ético."] : []),
         "",
         "Encaminho cópia desta comunicação à Comissão de Ética Médica da instituição.",
         "",
